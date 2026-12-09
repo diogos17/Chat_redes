@@ -181,10 +181,12 @@ public class ChatServer {
       if (received.startsWith("//")) {
         received = received.substring(1);
         args = new ArrayList<>(List.of("message", received));
+      } else if (received.charAt(0) != '/') {
+        args = new ArrayList<>(List.of("message", received));
       } else {
         args = getCommand(received);
-
       }
+
       if (args == null) {
         sendError(key);
       } else if (args.getFirst().equals("message")) {
@@ -194,8 +196,7 @@ public class ChatServer {
           sendMessage("MESSAGE" + " " + userData.name + " " + received + "\n", getRoom(userData.sala));
         }
       }
-
-      else { // todo: switch de comandos
+      else { 
         switch (args.getFirst()) {
           case "/nick" -> handleNick(key, args);
           case "/join" -> handleJoin(key, args);
@@ -224,8 +225,7 @@ public class ChatServer {
     if (nrArgs != null)
       return words.size() == nrArgs + 1 ? words : null;
 
-    words.addFirst("message");
-    return words;
+    return null;
   }
 
   private static Set<SelectionKey> getRoom(String room) {

@@ -1,0 +1,6 @@
+/nick bomrapaz
+/join sala
+/notacommand
+//notacommand
+Bom dia!
+/bye
